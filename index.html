@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MKM Academic Solutions — Professional Research, Editing & Publication Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2545;
+    --navy-2:#123A66;
+    --emerald:#0F6B4C;
+    --emerald-2:#159467;
+    --white:#FFFFFF;
+    --paper:#F5F7F8;
+    --line:#E3E8EB;
+    --ink:#141C26;
+    --muted:#57697A;
+    --redline:#C13F2E;
+    --shadow: 0 12px 32px rgba(11,37,69,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Poppins',sans-serif;
+    color:var(--navy);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--emerald);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;height:2px;
+    background:var(--emerald);
+    display:inline-block;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 26px;
+    border-radius:4px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:0.95rem;
+    cursor:pointer;
+    border:1.5px solid transparent;
+    transition:all .2s ease;
+  }
+  .btn-primary{background:var(--emerald);color:var(--white);}
+  .btn-primary:hover{background:var(--emerald-2); transform:translateY(-1px);}
+  .btn-ghost{border-color:rgba(255,255,255,0.35); color:var(--white);}
+  .btn-ghost:hover{border-color:#fff; background:rgba(255,255,255,0.08);}
+  .btn-outline-navy{border-color:var(--navy); color:var(--navy);}
+  .btn-outline-navy:hover{background:var(--navy); color:#fff;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(11,37,69,0.97);
+    backdrop-filter:blur(6px);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    color:#fff;
+    font-size:1.05rem;
+    display:flex; flex-direction:column; line-height:1.15;
+  }
+  .logo span{
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    font-size:0.62rem;
+    letter-spacing:0.14em;
+    color:var(--emerald-2);
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+  .navlinks{
+    display:flex; gap:32px; align-items:center;
+  }
+  .navlinks a{
+    color:#D9E2EC; font-size:0.9rem; font-weight:500;
+    position:relative; padding:4px 0;
+  }
+  .navlinks a:hover{color:#fff;}
+  .navtoggle{display:none;background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(180deg, var(--navy) 0%, #0E2C52 60%, #0F3057 100%);
+    color:#fff;
+    padding:96px 0 110px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; right:-120px; top:-120px;
+    width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle, rgba(15,148,103,0.25), transparent 70%);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;
+    position:relative; z-index:2;
+  }
+  .hero h1{
+    color:#fff;
+    font-size:2.7rem;
+    font-weight:700;
+    line-height:1.18;
+    margin-top:18px;
+  }
+  .redline-out{
+    color:#ff9d8f;
+    text-decoration:line-through;
+    text-decoration-color:var(--redline);
+    text-decoration-thickness:2px;
+    opacity:0.7;
+    font-weight:500;
+  }
+  .insert{
+    color:var(--emerald-2);
+  }
+  .hero p.lede{
+    color:#C9D4DF;
+    font-size:1.08rem;
+    max-width:560px;
+    margin-top:22px;
+  }
+  .hero-cta{margin-top:36px; display:flex; gap:16px; flex-wrap:wrap;}
+
+  /* margin note / redline doc mockup */
+  .doc-mock{
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+    padding:34px 34px 30px;
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    position:relative;
+    transform:rotate(1.2deg);
+  }
+  .doc-mock .tag{
+    position:absolute; top:-14px; left:28px;
+    background:var(--emerald); color:#fff;
+    font-size:0.68rem; font-weight:600; letter-spacing:0.08em;
+    padding:6px 12px; border-radius:20px; text-transform:uppercase;
+  }
+  .doc-mock h4{font-size:0.95rem;color:var(--navy);margin-bottom:14px;}
+  .doc-line{height:9px;background:var(--line);border-radius:3px;margin-bottom:10px;}
+  .doc-line.short{width:60%;}
+  .doc-line.strike{
+    position:relative; background:transparent; height:auto; margin-bottom:14px;
+  }
+  .doc-line.strike .old{
+    text-decoration:line-through; text-decoration-color:var(--redline); color:#9AA5AF; font-size:0.92rem;
+  }
+  .doc-line.strike .new{
+    color:var(--emerald); font-size:0.92rem; font-weight:600; margin-left:6px;
+  }
+  .margin-note{
+    margin-top:20px; padding-top:16px; border-top:1px dashed var(--line);
+    font-size:0.78rem; color:var(--redline); font-style:italic;
+  }
+
+  /* ---------- SECTION shared ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:2rem; margin-top:14px;}
+  .section-head p{color:var(--muted); margin-top:16px; font-size:1.02rem;}
+  .bg-paper{background:var(--paper);}
+
+  /* ---------- SERVICES ---------- */
+  .service-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
+    background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  }
+  .service-card{
+    background:#fff; padding:34px 28px; transition:background .2s ease;
+  }
+  .service-card:hover{background:#FBFDFC;}
+  .service-num{
+    font-family:'Poppins',sans-serif; font-weight:700; color:var(--line); font-size:1.6rem;
+  }
+  .service-card h3{font-size:1.08rem; margin-top:14px;}
+  .service-card p{color:var(--muted); font-size:0.92rem; margin-top:10px;}
+
+  .service-detail{margin-top:64px;}
+  .detail-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .detail-card{
+    border:1px solid var(--line); border-radius:8px; padding:26px;
+    border-top:3px solid var(--emerald);
+  }
+  .detail-card h4{font-size:1rem; color:var(--navy);}
+  .detail-card ul{margin:14px 0 0; padding-left:18px; color:var(--muted); font-size:0.9rem;}
+  .detail-card li{margin-bottom:6px;}
+
+  /* ---------- WHY ---------- */
+  .why-wrap{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
+  .why-list{list-style:none; margin:26px 0 0; padding:0; display:grid; gap:16px;}
+  .why-list li{display:flex; gap:14px; align-items:flex-start; font-size:1rem;}
+  .check{
+    flex:none; width:24px; height:24px; border-radius:50%;
+    background:var(--emerald); color:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:0.72rem; margin-top:2px;
+  }
+  .why-panel{
+    background:var(--navy); color:#fff; border-radius:12px; padding:40px; position:relative;
+  }
+  .why-panel .quote-mark{font-family:'Poppins',sans-serif; font-size:3rem; color:var(--emerald-2); line-height:0.6;}
+  .why-panel p{color:#D9E2EC; font-size:1.08rem; margin-top:10px; line-height:1.7;}
+  .why-panel .attrib{margin-top:24px; font-size:0.85rem; color:#9FB3C8; font-weight:600;}
+
+  /* ---------- INDUSTRIES ---------- */
+  .industry-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  }
+  .industry-card{
+    background:#fff; border:1px solid var(--line); border-radius:8px; padding:26px;
+  }
+  .industry-card .ico{
+    width:38px;height:38px;border-radius:8px;background:rgba(15,107,76,0.08);
+    display:flex;align-items:center;justify-content:center;color:var(--emerald);font-weight:700;font-family:'Poppins',sans-serif;
+  }
+  .industry-card h4{margin-top:16px; font-size:1rem;}
+  .industry-card p{color:var(--muted); font-size:0.88rem; margin-top:8px;}
+
+  /* ---------- PROCESS ---------- */
+  .process-row{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:20px; counter-reset:step;
+  }
+  .step{position:relative; padding-top:8px;}
+  .step::before{
+    counter-increment:step;
+    content:"0" counter(step);
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:2.1rem;
+    color:transparent;
+    -webkit-text-stroke:1.4px var(--emerald);
+    display:block; margin-bottom:14px;
+  }
+  .step h4{font-size:0.98rem;}
+  .step p{color:var(--muted); font-size:0.86rem; margin-top:8px;}
+  .step:not(:last-child)::after{
+    content:""; position:absolute; top:18px; left:calc(100% - 6px); width:calc(100% - 14px);
+    border-top:1.5px dashed var(--line); display:none;
+  }
+  @media(min-width:900px){ .step:not(:last-child)::after{display:block;} }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:start;}
+  .about-cols{display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; margin-top:36px;}
+  .about-cols h4{font-size:0.92rem; color:var(--emerald);}
+  .about-cols p{font-size:0.88rem;color:var(--muted); margin-top:8px;}
+  .values-tags{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;}
+  .values-tags span{
+    border:1px solid var(--line); border-radius:20px; padding:7px 14px; font-size:0.8rem; color:var(--navy); font-weight:600;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%; text-align:left; background:none; border:none; cursor:pointer;
+    padding:22px 0; display:flex; justify-content:space-between; align-items:center;
+    font-family:'Poppins',sans-serif; font-weight:600; color:var(--navy); font-size:1rem;
+  }
+  .faq-q .plus{font-family:'Inter',sans-serif; font-size:1.3rem; color:var(--emerald); transition:transform .2s ease;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .25s ease;}
+  .faq-a p{color:var(--muted); padding-bottom:20px; max-width:640px; font-size:0.95rem;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap{
+    background:var(--navy); border-radius:16px; padding:64px; color:#fff;
+    display:grid; grid-template-columns:1fr 1fr; gap:56px;
+  }
+  .contact-wrap h2{color:#fff;}
+  .contact-wrap p{color:#C9D4DF; margin-top:16px;}
+  .contact-detail{margin-top:28px;}
+  .contact-detail .label{font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--emerald-2); font-weight:600;}
+  .contact-detail .value{font-size:1.15rem; margin-top:6px; font-family:'Poppins',sans-serif; font-weight:600;}
+  form{display:grid; gap:14px;}
+  form input, form select, form textarea{
+    width:100%; padding:13px 14px; border-radius:6px; border:1px solid rgba(255,255,255,0.2);
+    background:rgba(255,255,255,0.06); color:#fff; font-family:'Inter',sans-serif; font-size:0.92rem;
+  }
+  form ::placeholder{color:#9FB3C8;}
+  form textarea{resize:vertical; min-height:90px;}
+  form label{font-size:0.78rem; color:#9FB3C8; margin-bottom:-6px;}
+
+  footer{background:#081b33; color:#8EA3B8; padding:40px 0; font-size:0.85rem;}
+  .foot-wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+  .foot-wrap a{color:#C9D4DF;}
+
+  @media(max-width:940px){
+    .hero-grid{grid-template-columns:1fr;}
+    .doc-mock{transform:none; margin-top:20px;}
+    .service-grid{grid-template-columns:repeat(2,1fr);}
+    .detail-grid{grid-template-columns:1fr 1fr;}
+    .why-wrap{grid-template-columns:1fr;}
+    .industry-grid{grid-template-columns:repeat(2,1fr);}
+    .process-row{grid-template-columns:repeat(2,1fr); row-gap:32px;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-cols{grid-template-columns:1fr;}
+    .contact-wrap{grid-template-columns:1fr; padding:40px 28px;}
+    .navlinks{
+      position:fixed; top:76px; left:0; right:0; background:var(--navy);
+      flex-direction:column; align-items:flex-start; padding:20px 28px 28px; gap:18px;
+      display:none;
+    }
+    .navlinks.show{display:flex;}
+    .navtoggle{display:block;}
+  }
+  @media(max-width:600px){
+    .service-grid{grid-template-columns:1fr;}
+    .detail-grid{grid-template-columns:1fr;}
+    .industry-grid{grid-template-columns:1fr;}
+    .process-row{grid-template-columns:1fr;}
+    .hero h1{font-size:2.1rem;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="logo">MKM ACADEMIC SOLUTIONS<span>Editing · Research · Publication Support</span></a>
+    <div class="navlinks" id="navlinks">
+      <a href="#services">Services</a>
+      <a href="#industries">Industries</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="btn btn-primary" style="padding:10px 20px;">Request a Consultation</a>
+    </div>
+    <button class="navtoggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Research &amp; Academic Communications</span>
+      <h1>
+        <span class="redline-out">Good enough</span><br>
+        <span class="insert">Publication-ready.</span><br>
+        Editing, research support &amp; publication services.
+      </h1>
+      <p class="lede">MKM Academic Solutions helps researchers, universities, publishers, NGOs, and businesses produce clear, accurate, publication-ready documents — from a first draft to a submission your reviewers take seriously.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Request a Free Consultation</a>
+        <a href="#services" class="btn btn-ghost">See our services</a>
+      </div>
+    </div>
+    <div class="doc-mock">
+      <span class="tag">Track changes · on</span>
+      <h4>Manuscript_Draft_v3.docx</h4>
+      <div class="doc-line"></div>
+      <div class="doc-line short"></div>
+      <div class="doc-line strike"><span class="old">the data shows that</span><span class="new">the data indicate</span></div>
+      <div class="doc-line"></div>
+      <div class="doc-line strike"><span class="old">very unique findings</span><span class="new">distinctive findings</span></div>
+      <div class="doc-line short"></div>
+      <div class="margin-note">Comment — Reviewer 2: "Please confirm reference formatting (Harvard)." → resolved.</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Our Services</span>
+      <h2>Four ways we help you publish with confidence</h2>
+      <p>Whether you're preparing a journal article, research report, grant proposal, dissertation, policy brief, or annual report, we provide editorial support that improves clarity, accuracy, and presentation — while preserving your voice and ideas.</p>
+    </div>
+
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>Academic Editing</h3>
+        <p>Dissertations, theses, journal articles, conference papers, and research manuscripts — edited for language, structure, grammar, and academic style.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Research Support</h3>
+        <p>Document formatting, citation management, reference verification, and literature review editing across major academic style guides.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>Publication Support</h3>
+        <p>Journal submission preparation, manuscript formatting, cover letter editing, and reviewer response editing — beyond just correcting grammar.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3>Business &amp; Institutional Documents</h3>
+        <p>Research reports, policy briefs, M&amp;E reports, annual reports, white papers, grant proposals, and corporate publications.</p>
+      </div>
+    </div>
+
+    <div class="service-detail">
+      <div class="detail-grid">
+        <div class="detail-card">
+          <h4>Copy Editing &amp; Proofreading</h4>
+          <ul>
+            <li>Grammar, style, clarity &amp; flow</li>
+            <li>Word choice and consistency</li>
+            <li>Final review before submission</li>
+            <li>Typographical and formatting checks</li>
+          </ul>
+        </div>
+        <div class="detail-card">
+          <h4>Reference &amp; Citation Review</h4>
+          <ul>
+            <li>APA, Harvard, MLA &amp; Chicago</li>
+            <li>Institutional or publisher formatting</li>
+            <li>Headings, tables &amp; figures layout</li>
+            <li>Journal-specific requirements</li>
+          </ul>
+        </div>
+        <div class="detail-card">
+          <h4>Corporate &amp; Institutional Editing</h4>
+          <ul>
+            <li>Annual reports &amp; white papers</li>
+            <li>Policy briefs &amp; technical reports</li>
+            <li>Grant proposal editing</li>
+            <li>Monitoring &amp; evaluation reports</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-paper" id="why">
+  <div class="wrap why-wrap">
+    <div>
+      <span class="eyebrow">Why MKM Academic Solutions</span>
+      <h2 style="margin-top:14px;font-size:2rem;">Editing that respects your ideas and your deadline</h2>
+      <ul class="why-list">
+        <li><span class="check">✓</span> Professional editing across multiple disciplines</li>
+        <li><span class="check">✓</span> Support for international researchers and organizations</li>
+        <li><span class="check">✓</span> Confidential handling of every project</li>
+        <li><span class="check">✓</span> Attention to detail and consistency</li>
+        <li><span class="check">✓</span> Clear communication throughout every project</li>
+        <li><span class="check">✓</span> Reliable turnaround times</li>
+      </ul>
+    </div>
+    <div class="why-panel">
+      <span class="quote-mark">&ldquo;</span>
+      <p>Every document is handled with professionalism, confidentiality, and close attention to detail. Our goal is to help clients present polished, accurate, and well-structured work while respecting their authorship and intent.</p>
+      <div class="attrib">— Our commitment to every client</div>
+    </div>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Industries We Serve</span>
+      <h2>Built for organizations, not just individual authors</h2>
+      <p>We support professionals and organizations across a wide range of sectors — so if one sector slows down, your editorial partner doesn't disappear with it.</p>
+    </div>
+    <div class="industry-grid">
+      <div class="industry-card"><div class="ico">Ed</div><h4>Higher Education</h4><p>Universities, colleges &amp; research institutes — research communication and publication support.</p></div>
+      <div class="industry-card"><div class="ico">Hc</div><h4>Healthcare</h4><p>Medical manuscripts, research publications, and healthcare reports.</p></div>
+      <div class="industry-card"><div class="ico">Ng</div><h4>NGOs</h4><p>Donor reports, policy papers, monitoring &amp; evaluation reports, and organizational publications.</p></div>
+      <div class="industry-card"><div class="ico">Gv</div><h4>Government</h4><p>Public-sector research publications and technical documentation.</p></div>
+      <div class="industry-card"><div class="ico">Rc</div><h4>Research Consultancies</h4><p>Evaluation reports, impact assessments, and policy research.</p></div>
+      <div class="industry-card"><div class="ico">Pb</div><h4>Publishers</h4><p>Editorial support for books, journals, and scholarly publications.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-paper" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Our Process</span>
+      <h2>Five steps, every time</h2>
+      <p>The same standardized process for every project — so quality stays consistent no matter the document.</p>
+    </div>
+    <div class="process-row">
+      <div class="step"><h4>Submit</h4><p>Send us your document and tell us your deadline.</p></div>
+      <div class="step"><h4>Review &amp; quote</h4><p>We review requirements and prepare a quotation.</p></div>
+      <div class="step"><h4>Editing begins</h4><p>Your editor works to the agreed style guide.</p></div>
+      <div class="step"><h4>Quality check</h4><p>A second pass for accuracy and consistency.</p></div>
+      <div class="step"><h4>Delivery</h4><p>Your polished, publication-ready document, on time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">About Us</span>
+      <h2 style="margin-top:14px;font-size:2rem;">About MKM Academic Solutions</h2>
+      <p style="color:var(--muted);margin-top:18px;">MKM Academic Solutions is a professional editing and research support company dedicated to helping researchers, institutions, publishers, and organizations communicate their work clearly and effectively.</p>
+      <p style="color:var(--muted);margin-top:14px;">We specialize in editing academic, scientific, technical, and professional documents while maintaining the integrity of the original content — supporting authors from early manuscript preparation through to final, publication-ready documents.</p>
+      <div class="values-tags">
+        <span>Professionalism</span><span>Integrity</span><span>Accuracy</span>
+        <span>Confidentiality</span><span>Excellence</span><span>Client Focus</span>
+      </div>
+    </div>
+    <div class="about-cols">
+      <div>
+        <h4>Mission</h4>
+        <p>To provide reliable, accurate, and professional editing and publication support that enables researchers and organizations to communicate with confidence.</p>
+      </div>
+      <div>
+        <h4>Vision</h4>
+        <p>To become a trusted global partner for research communication, publication support, and professional editing services.</p>
+      </div>
+      <div>
+        <h4>Approach</h4>
+        <p>We adapt our work to the objectives, audience, and requirements of each project, rather than applying the same process to every document.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-paper" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Frequently Asked Questions</span>
+      <h2>Good to know before you reach out</h2>
+    </div>
+    <div id="faqList" style="max-width:760px;">
+      <div class="faq-item open">
+        <button class="faq-q">What types of documents do you edit?<span class="plus">+</span></button>
+        <div class="faq-a"><p>We edit academic, scientific, technical, business, and institutional documents, including manuscripts, reports, dissertations, grant proposals, and policy papers.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you write assignments for students?<span class="plus">+</span></button>
+        <div class="faq-a"><p>No. Our services focus on editing, proofreading, formatting, publication support, and research communication. We do not provide services that promote academic misconduct.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Which referencing styles do you support?<span class="plus">+</span></button>
+        <div class="faq-a"><p>We work with APA, Harvard, MLA, and Chicago styles, as well as journal-specific formatting requirements.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is my document confidential?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes. Every project is treated as confidential, and client information is handled professionally.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can you support organizations with ongoing work?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes. We welcome discussions about long-term editorial support and recurring service arrangements.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-wrap">
+      <div>
+        <span class="eyebrow" style="color:var(--emerald-2);">Contact Us</span>
+        <h2 style="margin-top:14px;">Let's discuss your project</h2>
+        <p>Whether you need editorial support for a single manuscript or ongoing assistance for your organization, we'd be pleased to learn more about your needs.</p>
+        <div class="contact-detail">
+          <div class="label">Email</div>
+          <div class="value">mkmacademisolutions@gmail.com</div>
+        </div>
+        <div class="contact-detail">
+          <div class="label">Response Time</div>
+          <div class="value">Within one business day</div>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); this.reset(); document.getElementById('formMsg').style.display='block';">
+        <label>Name</label>
+        <input type="text" placeholder="Your full name" required>
+        <label>Email</label>
+        <input type="email" placeholder="you@organization.org" required>
+        <label>Organization type</label>
+        <select>
+          <option>University / Research Institute</option>
+          <option>NGO</option>
+          <option>Publisher</option>
+          <option>Research Consultancy</option>
+          <option>Healthcare Organization</option>
+          <option>Individual Researcher</option>
+          <option>Other</option>
+        </select>
+        <label>Tell us about your project</label>
+        <textarea placeholder="Document type, word count, deadline..."></textarea>
+        <button type="submit" class="btn btn-primary" style="justify-content:center;margin-top:6px;">Request a Consultation</button>
+        <p id="formMsg" style="display:none;color:var(--emerald-2);font-size:0.85rem;margin-top:4px;">Thanks — this is a preview form. Connect it to your inbox or CRM before publishing live.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-wrap">
+    <div>© <span id="year"></span> MKM Academic Solutions. All rights reserved.</div>
+    <div><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const navToggle = document.getElementById('navToggle');
+  const navlinks = document.getElementById('navlinks');
+  navToggle.addEventListener('click', () => navlinks.classList.toggle('show'));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('show')));
+
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const answer = item.querySelector('.faq-a');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+  // Open first FAQ answer on load
+  window.addEventListener('load', () => {
+    const first = document.querySelector('.faq-item.open .faq-a');
+    if(first) first.style.maxHeight = first.scrollHeight + 'px';
+  });
+</script>
+
+</body>
+</html>
